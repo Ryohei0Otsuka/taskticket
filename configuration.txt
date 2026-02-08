@@ -1,0 +1,31 @@
+taskticket/
+│
+├─ public/                 
+│   ├─ index.php         
+│   ├─ project.php          
+│   ├─ css/
+│   │   └─ style.css
+│   └─ js/
+│       ├─ modal.js       
+│       ├─ drag.js          
+│       └─ ajax.js          
+│
+├─ api/                    
+│   ├─ projects/
+│   │   ├─ list.php
+│   │   └─ create.php
+│   │
+│   └─ tasks/
+│       ├─ list.php
+│       ├─ create.php
+│       ├─ update_status.php
+│       ├─ update_order.php
+│       └─ delete.php
+│
+├─ config/
+│   └─ db.php                
+│
+├─ sql/
+│   └─ init.sql               
+│
+└─ README.md                 

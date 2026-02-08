@@ -1,0 +1,347 @@
+/* =====================================
+   全体リセット
+===================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Noto Sans JP', sans-serif;
+}
+
+body {
+    background-color: #333; /* 明るめダーク */
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+/* =====================================
+   ヘッダー
+===================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 2rem;
+}
+
+.header h1 a.title-link {
+    color: #7abfff;
+    text-decoration: none;
+}
+
+.header h1 a.title-link:hover {
+    text-decoration: underline;
+}
+
+.project-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.project-header-controls button,
+.project-select-form select {
+    height: 42px;
+}
+
+/* =====================================
+   タブボタン
+===================================== */
+.tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-buttons button {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    background-color: #555;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+}
+
+.tab-buttons button.active,
+.tab-buttons button:hover {
+    background-color: #6f9fff;
+}
+
+.tab-buttons button[data-count]::after {
+    content: attr(data-count);
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff6666;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+/* =====================================
+   ボタン共通スタイル
+===================================== */
+button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background-color: #6f9fff;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: #8fbfff;
+}
+
+/* =====================================
+   入力フォーム
+===================================== */
+.project-add,
+.task-add {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.project-add input,
+.task-add input {
+    flex: 2;
+    min-width: 180px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #666;
+    background-color: #454545;
+    color: #fff;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.task-add textarea {
+    flex: 3;
+    min-width: 200px;
+    min-height: 120px;
+    max-height: 250px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #666;
+    background-color: #454545;
+    color: #fff;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: 0.2s;
+}
+
+.project-add input:focus,
+.task-add input:focus,
+.task-add textarea:focus {
+    border-color: #8ec0ff;
+    box-shadow: 0 0 6px #8ec0ff;
+}
+
+/* =====================================
+   プルダウン / セレクト
+===================================== */
+select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #666;
+    background-color: #454545;
+    color: #fff;
+    appearance: none;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+
+select:hover,
+select:focus {
+    border-color: #8ec0ff;
+    box-shadow: 0 0 6px #8ec0ff;
+}
+
+.modal select {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* =====================================
+   プロジェクト一覧カード
+===================================== */
+.project-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.project-card {
+    flex: 1 1 220px;
+    padding: 18px;
+    background-color: #454545;
+    border-radius: 15px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    color: #7abfff;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.project-card:hover {
+    transform: translateY(-2px);
+    background-color: #5a5f7f;
+}
+
+.project-card.completed {
+    background-color: #3a5033;
+    color: #aaffaa;
+}
+
+.project-card.completed::after {
+    content: '✅';
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 1.2rem;
+}
+
+/* =====================================
+   タスクリスト / タスクカード
+===================================== */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card {
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #454545;
+    box-shadow: 0 0 5px #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-wrap: wrap;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px #6f9fff;
+}
+
+.card .drag-handle {
+    font-size: 1.2rem;
+    margin-right: 10px;
+    cursor: grab;
+    color: #7abfff;
+}
+
+.card .priority {
+    font-weight: bold;
+    color: #ffd580;
+    margin-right: 10px;
+}
+
+.card .title {
+    flex: 1;
+    margin: 0 10px;
+    min-width: 100px;
+    word-break: break-word;
+}
+
+.card .status {
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+    min-width: 60px;
+    display: inline-block;
+}
+
+/* 状態別カラー */
+.status.未完 { background-color: #ff8080; color: #fff; }
+.status.進行中 { background-color: #80c0ff; color: #000; }
+.status.保留 { background-color: #ffd580; color: #000; }
+.status.完了 { background-color: #aaffaa; color: #000; }
+
+/* =====================================
+   モーダル
+===================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #454545;
+    padding: 20px 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =====================================
+   レスポンシブ対応
+===================================== */
+@media screen and (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .project-add,
+    .task-add {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .card .priority,
+    .card .drag-handle {
+        margin-right: 0;
+    }
+
+    .task-add input,
+    .task-add textarea,
+    .project-select-form select,
+    .modal select {
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+    }
+}
